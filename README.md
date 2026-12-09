@@ -9,21 +9,21 @@
 - `传统 Auto.js 程序` : 使用 无障碍 操作其他 App
 
 - `普通 App` : HTML 表单的增删改查，数据处理与展示，SQLite 持久化数据
-  - 无需安装复杂的 Android 开发环境，轻松打包出自己的 App
+  - 无需安装 Android 开发环境，轻松打包出自己的 App
 
 ## 介绍
 
 - [x] 复刻一个服务程序，用于连接 AutoX, 支持 自动编译与运行
 
-- [x] 将所有模块编译为一个文件 + Tree-Shaking ( rollup )
+- [x] 将所有模块编译为一个文件 + Tree-Shaking ( rolldown )
 
 - [x] 支持 TypeScript 编写代码
 
-- [x] 语法支持 ES6+ , 打包会编译为 ES5 ( babel )
+- [x] 语法支持 ES6+ , 打包会编译为 ES5 ( swc )
   - Rhino 对 ES5 支持比较完善
   - 可以使用 npm 包 ( 比如：lodash ) ( 前提是 AutoX 环境支持包中的代码 )
 
-- [x] 混淆变量名与方法名 ( terser )
+- [x] 混淆变量名与方法名 ( swc )
 
 - [x] 把 js 转为 dex , 并将字符串加密
   - Github: [Autojs_Rhino_Dex](https://github.com/xxxxue/Autojs_Rhino_Dex)
@@ -79,6 +79,8 @@ pnpm : 性能好 (yarn npm 也可以)
 - [R] 发送项目到设备
 - 在 App 中进入项目，打包应用
 
+如果需要频繁 发送项目，建议开两个终端，第一个连接设备后只负责按 R, 第二个只负责 build。
+
 ## !! 重要提示 !!
 
 ### 原生 UI
@@ -93,18 +95,21 @@ pnpm : 性能好 (yarn npm 也可以)
 ui.layout(
   <>
     <linear id="container"></linear>
-  </>
+  </>,
 )
 
 for (let i = 0; i < 3; i++) {
   const textView = ui.inflate(
     <>
-      <text textColor="#000000" textSize="14sp" />
+      <text
+        textColor="#000000"
+        textSize="14sp"
+      />
     </>,
-    ui.container
+    ui.container,
   )
 
-  textView.attr('text', `文本控件${i}`)
+  textView.attr("text", `文本控件${i}`)
   ui.container.addView(textView)
 }
 ```

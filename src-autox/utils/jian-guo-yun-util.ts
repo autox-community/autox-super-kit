@@ -8,7 +8,7 @@ export class JianGuoYunUtil {
   jgyHost: string
   header: object
   headerWithText: object
-  fileName: string = ''
+  fileName: string = ""
   authorizationStr: string
 
   /**
@@ -31,8 +31,8 @@ export class JianGuoYunUtil {
     }
 
     this.headerWithText = {
-      'Authorization': this.authorizationStr,
-      'Content-Type': 'text/plain;charset=UTF-8',
+      Authorization: this.authorizationStr,
+      "Content-Type": "text/plain;charset=UTF-8",
     }
 
     this.__createFolder()
@@ -41,7 +41,7 @@ export class JianGuoYunUtil {
   /**
    * 设置 操作的 fileName, 之后的方法不再需要传 fileName
    */
-  public setThisFileName(fileName: string, fileExtension = 'txt') {
+  public setThisFileName(fileName: string, fileExtension = "txt") {
     this.fileName = `${fileName}.${fileExtension}`
   }
 
@@ -50,7 +50,7 @@ export class JianGuoYunUtil {
    */
   public getFolderCatalog() {
     const httpResp = http.request(this.jgyHost, {
-      method: 'PROPFIND',
+      method: "PROPFIND",
       headers: this.header,
     })
 
@@ -61,7 +61,7 @@ export class JianGuoYunUtil {
       const dataArr = xmlData.match(/<d:displayname>(.*?)<\/d:displayname>/g)
 
       for (let item of dataArr ?? []) {
-        item = item.replace('<d:displayname>', '').replace('</d:displayname>', '')
+        item = item.replace("<d:displayname>", "").replace("</d:displayname>", "")
         if (item !== this.folderName) {
           retArr.push(item)
         }
@@ -76,7 +76,7 @@ export class JianGuoYunUtil {
    */
   private __createFolder() {
     const httpResp = http.request(this.jgyHost, {
-      method: 'MKCOL',
+      method: "MKCOL",
       headers: this.header,
     })
 
@@ -88,11 +88,10 @@ export class JianGuoYunUtil {
     // 为空则取类变量
     if (fileName === undefined) {
       // 类变量不为空，则返回类变量，否则抛出异常
-      if (this.fileName !== '') {
+      if (this.fileName !== "") {
         fileName = this.fileName
-      }
-      else {
-        throw new Error('当前必须传 fileName, 调用 setThisFileName 后，才可以不传 fileName')
+      } else {
+        throw new Error("当前必须传 fileName, 调用 setThisFileName 后，才可以不传 fileName")
       }
     }
 
@@ -104,7 +103,7 @@ export class JianGuoYunUtil {
    * @param {string?} fileName 可空，需要提前调用 setThisFileName
    */
   public delete(fileName: string) {
-    const ret = { isSuccess: false, msg: '删除失败' }
+    const ret = { isSuccess: false, msg: "删除失败" }
 
     try {
       fileName = this.__getThisFileName(fileName)
@@ -112,7 +111,7 @@ export class JianGuoYunUtil {
       let fileArr = this.getFolderCatalog()
       if (fileArr.includes(fileName)) {
         http.request(this.jgyHost + fileName, {
-          method: 'DELETE',
+          method: "DELETE",
           headers: this.header,
         })
 
@@ -120,18 +119,15 @@ export class JianGuoYunUtil {
 
         if (!fileArr.includes(fileName)) {
           ret.isSuccess = true
-          ret.msg = '删除成功'
+          ret.msg = "删除成功"
+        } else {
+          ret.msg = "删除失败，文件依然在目录中"
         }
-        else {
-          ret.msg = '删除失败，文件依然在目录中'
-        }
-      }
-      else {
+      } else {
         ret.isSuccess = true
-        ret.msg = '文件不存在，无需删除'
+        ret.msg = "文件不存在，无需删除"
       }
-    }
-    catch (error) {
+    } catch (error) {
       ret.msg = error
     }
     return ret
@@ -159,23 +155,22 @@ export class JianGuoYunUtil {
    * @param {string?} fileName 可空，需要提前调用 setThisFileName
    */
   public putText(data: string, fileName?: string) {
-    const ret = { isSuccess: false, msg: '上传失败' }
+    const ret = { isSuccess: false, msg: "上传失败" }
 
     try {
       fileName = this.__getThisFileName(fileName)
 
       const httpResp = http.request(this.jgyHost + fileName, {
-        method: 'PUT',
+        method: "PUT",
         headers: this.headerWithText,
         body: data,
       })
 
       if (httpResp.statusCode === 201 || httpResp.statusCode === 204) {
         ret.isSuccess = true
-        ret.msg = '本地数据 上传到 坚果云 成功'
+        ret.msg = "本地数据 上传到 坚果云 成功"
       }
-    }
-    catch (error) {
+    } catch (error) {
       ret.msg = error
     }
     return ret
@@ -187,7 +182,7 @@ export class JianGuoYunUtil {
    * @param {string?} fileName 可空，需要提前调用 setThisFileName
    */
   public downLoadFile(isByteData?: boolean, fileName?: string) {
-    const ret = { isSuccess: false, msg: '获取失败' }
+    const ret = { isSuccess: false, msg: "获取失败" }
 
     try {
       fileName = this.__getThisFileName(fileName)
@@ -199,25 +194,21 @@ export class JianGuoYunUtil {
       if (httpResp.statusCode === 404) {
         const strRes = httpResp.body.string()
 
-        if (strRes.includes('doesn\'t exist') || strRes.includes('The file was deleted')) {
+        if (strRes.includes("doesn't exist") || strRes.includes("The file was deleted")) {
           ret.msg = `没有文件:${fileName}`
         }
-      }
-      else if (httpResp.statusCode === 200) {
+      } else if (httpResp.statusCode === 200) {
         ret.isSuccess = true
 
         if (isByteData) {
           ret.msg = httpResp.body.bytes()
-        }
-        else {
+        } else {
           ret.msg = httpResp.body.string()
         }
-      }
-      else {
+      } else {
         ret.msg = `未知的状态码:${httpResp.statusCode}`
       }
-    }
-    catch (error) {
+    } catch (error) {
       ret.msg = `异常信息:${JSON.stringify(error)}`
     }
     return ret
@@ -231,7 +222,7 @@ export class JianGuoYunUtil {
    * @param fileName  可空，需要提前调用 setThisFileName
    */
   public putFile(byteData: any[], fileName?: string) {
-    const ret = { isSuccess: false, msg: '上传失败' }
+    const ret = { isSuccess: false, msg: "上传失败" }
 
     try {
       fileName = this.__getThisFileName(fileName)
@@ -242,14 +233,14 @@ export class JianGuoYunUtil {
       // autojs 封装的 http 有 bug, 会报错 ( 底层也是 okhttp ),
       // 所以这里自己调用 okhttp
       const client = new MutableOkHttp()
-      const mediaType = MediaType.parse('application/octet-stream')
+      const mediaType = MediaType.parse("application/octet-stream")
       const requestBody = RequestBody.create(mediaType, byteData)
       const request = new Request.Builder()
         .url(this.jgyHost + fileName)
         .put(requestBody)
-        .header('Authorization', this.authorizationStr)
-        .header('Content-Type', 'application/octet-stream')
-        .header('Content-Length', byteData.length) // 设置文件大小
+        .header("Authorization", this.authorizationStr)
+        .header("Content-Type", "application/octet-stream")
+        .header("Content-Length", byteData.length) // 设置文件大小
         .build()
 
       // 发送
@@ -258,12 +249,11 @@ export class JianGuoYunUtil {
       // console.log(Object.keys(response));
       // console.log(response.code());
       // 201 创建 / 204 覆盖
-      if (response.code() === '201' || response.code() === '204') {
+      if (response.code() === "201" || response.code() === "204") {
         ret.isSuccess = true
-        ret.msg = '本地数据 上传到 坚果云 成功'
+        ret.msg = "本地数据 上传到 坚果云 成功"
       }
-    }
-    catch (error) {
+    } catch (error) {
       ret.msg = error
     }
     return ret

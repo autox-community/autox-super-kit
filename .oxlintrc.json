@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-unused-vars": "allow",
+    "no-unused-expressions": "allow"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": ["types", "out", "dist"]
+}

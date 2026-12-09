@@ -1,0 +1,11 @@
+shellEmulator: true
+trustPolicy: no-downgrade
+
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  bufferutil: false
+  es5-ext: false
+  esbuild: false
+  simple-git-hooks: false
+  utf-8-validate: false

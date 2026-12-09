@@ -29,17 +29,17 @@ export class SQLiteUtil {
    */
   fastCreateTable(tableName: string, data: object, uniqueArr?: string[]) {
     const columnArr: string[] = []
-    let itemName = ''
+    let itemName = ""
 
     // 拼接数据类型
     for (const key in data) {
       // this._log((typeof data[key])  + data[key])
       // 如果有其他类型需求，请使用 createTable
       switch (typeof data[key]) {
-        case 'number':
+        case "number":
           itemName = `${key} INTEGER DEFAULT 0`
           break
-        case 'boolean':
+        case "boolean":
           itemName = `${key} INTEGER DEFAULT 0`
           break
         default:
@@ -48,7 +48,7 @@ export class SQLiteUtil {
       }
 
       if (uniqueArr !== undefined && uniqueArr.includes(key)) {
-        itemName += ' unique'
+        itemName += " unique"
       }
 
       columnArr.push(itemName)
@@ -70,14 +70,13 @@ export class SQLiteUtil {
    * ("user_table",["name TEXT DEFAULT '' unique","count INTEGER DEFAULT 0"])
    */
   createTable(tableName: string, columns: string[]) {
-    this._log('init', columns)
+    this._log("init", columns)
     try {
       // 创建目录
       files.ensureDir(this._db_file_path)
       // 创建表
-      this.execSQL(`create table IF NOT EXISTS ${tableName}(id integer primary key autoincrement,${columns.join(',')})`)
-    }
-    catch (e) {
+      this.execSQL(`create table IF NOT EXISTS ${tableName}(id integer primary key autoincrement,${columns.join(",")})`)
+    } catch (e) {
       this._error(`createTable error: ${e}`)
       throw new Error(e)
     }
@@ -93,7 +92,7 @@ export class SQLiteUtil {
    * @returns {object[]} json 数组
    */
   find(sqlStr: string) {
-    this._log('find')
+    this._log("find")
     let res: object[] = []
     let db: any
 
@@ -101,12 +100,10 @@ export class SQLiteUtil {
       db = this.getDBConnection()
       // 执行 sql ,并通过 游标 取出所有数据 ( 安卓返回值只有游标，不会直接返回数据 )
       res = this._getCursorDataArr(db.rawQuery(sqlStr, null))
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`find error: ${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.close()
     }
     return res
@@ -121,7 +118,7 @@ export class SQLiteUtil {
    * @returns 插入的行 ID，如果发生错误，则返回 -1
    */
   insert(tableName: string, jsonObj: object, nullColumnHack?: string): number {
-    this._log('insert')
+    this._log("insert")
     let res = -1
     let db: any
 
@@ -132,12 +129,10 @@ export class SQLiteUtil {
       res = db.insert(tableName, nullColumnHack, this._getContentValues(jsonObj))
 
       db.setTransactionSuccessful() // 设置事务处理成功，不设置会自动回滚不提交。
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`insert error: ${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.endTransaction()
       db && db.close()
     }
@@ -154,7 +149,7 @@ export class SQLiteUtil {
    * @returns 如果传入 whereClause，则受影响的行数，否则为 0。要删除所有行并获得计数，请将“1”作为 whereClause。
    */
   delete(tableName: string, whereClause: string, whereArgs: any[]): number {
-    this._log('delete')
+    this._log("delete")
     let res = 0
     let db: any
 
@@ -165,12 +160,10 @@ export class SQLiteUtil {
       res = db.delete(tableName, whereClause, whereArgs)
 
       db.setTransactionSuccessful() // 设置事务处理成功，不设置会自动回滚不提交。
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`delete error: ${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.endTransaction()
       db && db.close()
     }
@@ -188,19 +181,17 @@ export class SQLiteUtil {
    * @returns 受影响的行数
    */
   update(tableName: string, jsonObj: object, whereClause: string, whereArgs: any[]): number {
-    this._log('update')
+    this._log("update")
     let res = 0
     let db: any
 
     try {
       db = this.getDBConnection()
       res = db.update(tableName, this._getContentValues(jsonObj), whereClause, whereArgs)
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`update error: ${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.close()
     }
     return res
@@ -224,12 +215,10 @@ export class SQLiteUtil {
     try {
       db = this.getDBConnection()
       res = db.replace(tableName, nullColumnHack, this._getContentValues(jsonObj))
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`replace error: ${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.close()
     }
     return res
@@ -242,8 +231,7 @@ export class SQLiteUtil {
   dropTable(tableName: string) {
     try {
       this.execSQL(`drop table if exists ${tableName}`)
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`dropTable error: ${e}`)
       throw new Error(e)
     }
@@ -256,8 +244,7 @@ export class SQLiteUtil {
   clearTable(tableName: string) {
     try {
       this.execSQL(`delete from ${tableName}`)
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`clearTable error: ${e}`)
       throw new Error(e)
     }
@@ -270,8 +257,7 @@ export class SQLiteUtil {
   resetTableSequence(tableName: string) {
     try {
       this.execSQL(`UPDATE sqlite_sequence SET seq = 0 WHERE name = '${tableName}'`)
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`resetTableSequence error: ${e}`)
       throw new Error(e)
     }
@@ -289,12 +275,10 @@ export class SQLiteUtil {
     try {
       db = this.getDBConnection()
       db.execSQL(sqlStr)
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`execSQL error: ${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.close()
     }
   }
@@ -316,12 +300,10 @@ export class SQLiteUtil {
       cursor.moveToFirst()
       const count = cursor.getLong(0)
       return count
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`getCount error: ${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.close()
       cursor && cursor.close()
     }
@@ -339,12 +321,10 @@ export class SQLiteUtil {
     try {
       db = this.getDBConnection()
       res = db.needUpgrade(newVersion)
-    }
-    catch (e) {
+    } catch (e) {
       this._error(`needUpgrade error:${e}`)
       throw new Error(e)
-    }
-    finally {
+    } finally {
       db && db.close()
     }
     return res
@@ -412,12 +392,10 @@ export class SQLiteUtil {
             res.push(resItem)
           } while (cursor.moveToNext())
         }
-      }
-      catch (e) {
+      } catch (e) {
         this._error(`_getCursorDataArr error: ${e}`)
         throw new Error(e)
-      }
-      finally {
+      } finally {
         cursor && cursor.close()
       }
     }
@@ -439,10 +417,10 @@ export class SQLiteUtil {
         const item = jsonObj[key]
 
         switch (typeof item) {
-          case 'number':
+          case "number":
             cv.put(key, java.lang.Integer(item))
             break
-          case 'boolean':
+          case "boolean":
             cv.put(key, java.lang.Boolean(item))
             break
           default:
@@ -463,7 +441,7 @@ export class SQLiteUtil {
   }
 
   private _log(...data: any[]) {
-    console.log(data.join(' '))
+    console.log(data.join(" "))
   }
 
   private _error(msg: any) {

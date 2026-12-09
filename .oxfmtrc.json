@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 150,
+  "semi": false,
+  "singleQuote": false,
+  "singleAttributePerLine": true,
+  "vueIndentScriptAndStyle": true,
+  "sortPackageJson": false,
+  "ignorePatterns": ["dist", "out", "pnpm-lock.yaml", "CHANGELOG*.md", "types"]
+}

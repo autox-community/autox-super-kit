@@ -1,4 +1,4 @@
-import { compile_project } from './lib/compile-project'
+import { compile_project } from "./lib/compile-project"
 
 // npm run build 只是提供了一个快捷方式
 // 也可以使用 npm run dev:prod 去编译

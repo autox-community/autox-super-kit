@@ -1,9 +1,7 @@
 {
   "name": "新建项目",
   "main": "main.js",
-  "ignore": [
-    "build"
-  ],
+  "ignore": ["build"],
   "launchConfig": {
     "displaySplash": false
   },

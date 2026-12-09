@@ -22,7 +22,7 @@ declare let ui: {
 }
 declare function require<T = any>(name: string): T
 // 允许指定固定字符串 与 其他字符串, 智能提示可以给出类型
-type _string = (string & { _?: never })
+type _string = string & { _?: never }
 interface baseJsxProps {
   id: string
   w: string
@@ -35,80 +35,88 @@ declare namespace JSX {
     /** 文本 */
     text: Partial<{ text: string } & baseJsxProps>
     /** 按钮 */
-    button: Partial<{
-      text: string
-      style: 'Widget.AppCompat.Button.Colored' | 'Widget.AppCompat.Button.Borderless' | 'Widget.AppCompat.Button.Borderless.Colored'
-    } & baseJsxProps>
+    button: Partial<
+      {
+        text: string
+        style: 'Widget.AppCompat.Button.Colored' | 'Widget.AppCompat.Button.Borderless' | 'Widget.AppCompat.Button.Borderless.Colored'
+      } & baseJsxProps
+    >
     /** 输入框 */
     input: Partial<{ text: string } & baseJsxProps>
     /** 图片 */
-    img: Partial<{
-      /**
-       * @example
-       * // 指定内置的图标
-       * src="@drawable/ic_android_black_48dp"
-       */
-      src: string
-    } & baseJsxProps>
+    img: Partial<
+      {
+        /**
+         * @example
+         * // 指定内置的图标
+         * src="@drawable/ic_android_black_48dp"
+         */
+        src: string
+      } & baseJsxProps
+    >
     /** 纵向布局 */
-    vertical: Partial<{ } & baseJsxProps>
+    vertical: Partial<{} & baseJsxProps>
     /** 横向布局 */
-    horizontal: Partial<{ } & baseJsxProps>
+    horizontal: Partial<{} & baseJsxProps>
     /**
      * 线性布局 (默认:横向,通过 orientation 修改)
      *
      * 垂直布局和水平布局都属于线性布局
      */
-    linear: Partial<{
-      /** 方向 */
-      orientation: 'vertical' | 'horizontal'
-    } & baseJsxProps>
+    linear: Partial<
+      {
+        /** 方向 */
+        orientation: 'vertical' | 'horizontal'
+      } & baseJsxProps
+    >
     /** 帧布局 */
-    frame: Partial<{ } & baseJsxProps>
+    frame: Partial<{} & baseJsxProps>
     /** 相对布局 */
-    relative: Partial<{ } & baseJsxProps>
+    relative: Partial<{} & baseJsxProps>
     /** 勾选框 */
     checkbox: Partial<{ text: string } & baseJsxProps>
     /** 选择框 */
     radio: Partial<{ text: string } & baseJsxProps>
     /** 选择框布局 */
-    radiogroup: Partial<{ } & baseJsxProps>
+    radiogroup: Partial<{} & baseJsxProps>
     /** 进度条 */
-    progressbar: Partial<{ } & baseJsxProps>
+    progressbar: Partial<{} & baseJsxProps>
     /** 拖动条 */
-    seekbar: Partial<{ } & baseJsxProps>
+    seekbar: Partial<{} & baseJsxProps>
     /** 下拉菜单 */
-    spinner: Partial<{
-      /**
-       * 选项 ("选项1|选项2|选项3")
-       *
-       * @example
-       * // 获取
-       * getSelectedItemPosition()
-       * // 设置
-       * setSelection(2)
-       */
-      entries: string
-      spinnerMode: string
-    } & baseJsxProps>
+    spinner: Partial<
+      {
+        /**
+         * 选项 ("选项1|选项2|选项3")
+         *
+         * @example
+         * // 获取
+         * getSelectedItemPosition()
+         * // 设置
+         * setSelection(2)
+         */
+        entries: string
+        spinnerMode: string
+      } & baseJsxProps
+    >
     /** 时间选择 */
-    timepicker: Partial<{ } & baseJsxProps>
+    timepicker: Partial<{} & baseJsxProps>
     /** 日期选择 */
-    datepicker: Partial<{ } & baseJsxProps>
+    datepicker: Partial<{} & baseJsxProps>
     /** 浮动按钮 */
-    fab: Partial<{ } & baseJsxProps>
+    fab: Partial<{} & baseJsxProps>
     /** 标题栏 */
-    toolbar: Partial<{ } & baseJsxProps>
+    toolbar: Partial<{} & baseJsxProps>
     /** 卡片 */
-    card: Partial<{ cardCornerRadius, cardBackgroundColor, cardElevation } & baseJsxProps>
+    card: Partial<{ cardCornerRadius; cardBackgroundColor; cardElevation } & baseJsxProps>
     /** 抽屉 */
-    drawer: Partial<{ } & baseJsxProps>
+    drawer: Partial<{} & baseJsxProps>
     /** 列表 */
-    list: Partial<{ } & baseJsxProps>
+    list: Partial<{} & baseJsxProps>
     /** Tab */
-    tab: Partial<{ } & baseJsxProps>
+    tab: Partial<{} & baseJsxProps>
     /** web */
-    webview: Partial<{ } & baseJsxProps>
+    webview: Partial<{} & baseJsxProps>
     // any jsx
     [x: string]: any
   }
@@ -120,7 +128,7 @@ declare let ScrollView: (props: any) => JSX.IntrinsicElements
 declare let TableLayout: (props: any) => JSX.IntrinsicElements
 declare let TableRow: (props: any) => JSX.IntrinsicElements
 /** 开关 */
-declare let Switch: (props: Partial<{ } & baseJsxProps>) => JSX.IntrinsicElements
+declare let Switch: (props: Partial<{} & baseJsxProps>) => JSX.IntrinsicElements
 /** 导入 android 类 */
 declare function importClass(name: any)
 declare function importPackage(name: any)
@@ -284,7 +292,7 @@ declare class JavaAdapter {
   touchDown
   touchMove
   touchUp;
-  [x: string]: any;
+  [x: string]: any
 }
 declare let Tap
 declare let Swipe
@@ -393,16 +401,16 @@ interface Response {
 declare class OkHttpClient {
   constructor(...p) {}
   static Builder;
-  [x: string]: any;
+  [x: string]: any
 }
 declare class Request {
   constructor(...p) {}
   static Builder;
-  [x: string]: any;
+  [x: string]: any
 }
 declare class WebSocketListener {
   constructor(...p) {}
-  [x: string]: any;
+  [x: string]: any
 }
 // 本地存储 Storages
 declare let storages: {
@@ -566,15 +574,15 @@ interface ScriptConfig {
 declare let canvas
 declare class Paint {
   constructor(...p) {}
-  [x: string]: any;
+  [x: string]: any
 }
-// 模块 Modules (使用 rollup + babel + es module)
+// 模块 Modules (使用 rolldown + swc + es module)
 // OCR 文字识别
 declare let paddle
 declare let gmlkit
 declare class TessBaseAPI {
   constructor(...p) {}
-  [x: string]: any;
+  [x: string]: any
 }
 declare let com
 declare let requestScreenCapture
@@ -592,7 +600,7 @@ declare class $crypto {
   static decrypt
   static generateKeyPair
   static digest;
-  [x: string]: any;
+  [x: string]: any
 }
 // 压缩与解压 Zip
 declare let zips: {
@@ -646,7 +654,10 @@ declare let sensors: {
 // 协程 (TODO)
 // WebView 与 HTML (TODO)
 // 执行命令 Shell
-declare function shell(cmd: string, root?: boolean): {
+declare function shell(
+  cmd: string,
+  root?: boolean,
+): {
   code: number
   result: string
   error: string
@@ -662,11 +673,11 @@ declare class Shell {
 // 调用 Java
 declare class StringBuilder {
   constructor(...p) {}
-  [x: string]: any;
+  [x: string]: any
 }
 declare class MutableOkHttp {
   constructor(...p) {}
-  [x: string]: any;
+  [x: string]: any
 }
 declare let MediaType
 declare let RequestBody

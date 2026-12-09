@@ -1,24 +1,29 @@
 // 使用 plugins/vite-plugin-init-autox-bridge.ts 转为 js, 添加到 html 中
 class AutoxBridge {
-  private _callback_store: { [key: number]: Function }
+  // private _callback_store: { [key: number]: Function }
+  private _callbackMap: Map<number, Function>
 
-  private _callback_counter: number
+  private _callbackCounter: number
 
   constructor() {
-    this._callback_store = {}
-    this._callback_counter = 0
+    this._callbackMap = new Map()
+    this._callbackCounter = 0
   }
 
   private _setCallback(callback: Function) {
-    this._callback_counter += 1
-    this._callback_store[this._callback_counter] = callback
-    return this._callback_counter
+    if (this._callbackCounter >= 1000000) {
+      this._callbackCounter = 0
+    } else {
+      this._callbackCounter += 1
+    }
+    this._callbackMap.set(this._callbackCounter, callback)
+    return this._callbackCounter
   }
 
   private _getCallback(id: number) {
-    const callback = this._callback_store[id]
+    const callback = this._callbackMap.get(id)
     if (callback) {
-      delete this._callback_store[id]
+      this._callbackMap.delete(id)
     }
     return callback
   }
@@ -29,7 +34,7 @@ class AutoxBridge {
    * @param args 参数 / 参数数组 / "[code]"
    * @param callback 回调函数
    */
-  public invoke(cmd: string, args: any | any[] | '[code]', callback?: Function) {
+  public invoke(cmd: string, args: any | any[] | "[code]", callback?: Function) {
     let callId = -1
     try {
       if (callback) {

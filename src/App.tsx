@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
-import jpgFile from './assets/head.jpg'
-import jsonFile from './assets/test.json'
+import { useEffect, useState } from "react"
+import jpgFile from "./assets/head.jpg"
+import jsonFile from "./assets/test.json"
 
 /**
  * 将 调用 aj 封装为 Promise
@@ -44,68 +44,68 @@ function invokeFn<T = any>(aj_fn_name: string, data: any | any[] = undefined) {
  * @param code
  */
 async function execCode(code: string) {
-  return await invokeFn(code, '[code]')
+  return await invokeFn(code, "[code]")
 }
 
 function App() {
   const [fn_1, setFn_1] = useState<number>(0)
   const [fn_2, setFn_2] = useState<boolean>(false)
   const [fn_2_1, setFn_2_1] = useState<boolean>(false)
-  const [fn_3, setFn_3] = useState<string>('')
+  const [fn_3, setFn_3] = useState<string>("")
   const [fn_4, setFn_4] = useState<{ id: number; name: string }[]>([])
   const [fn_5, setFn_5] = useState<boolean>(false)
-  const [exec_code, setExec_code] = useState<string>('')
-  const [exec_code_2, setExec_code_2] = useState<string>('')
+  const [exec_code, setExec_code] = useState<string>("")
+  const [exec_code_2, setExec_code_2] = useState<string>("")
 
   useEffect(() => {
     // 将 web 函数挂载到 全局 window 对象上，暴露给 aj, 在 aj_fn_4 中调用
     // @ts-expect-error window 上面的 ts 类型
     window.test_aj_call_web = (a, b, c) => {
-      return '我是 web 返回值'
+      return "我是 web 返回值"
     }
   }, [])
 
   const show_log_window = () => {
-    invokeFn('show_log_window')
+    invokeFn("show_log_window")
   }
 
   const show_settings_window = () => {
-    invokeFn('show_settings_window')
+    invokeFn("show_settings_window")
   }
 
   const aj_fn_0 = () => {
-    invokeFn('aj_fn_0')
+    invokeFn("aj_fn_0")
   }
 
   const aj_fn_1 = async () => {
-    const r = await invokeFn('aj_fn_1')
+    const r = await invokeFn("aj_fn_1")
     setFn_1(r)
   }
 
   const aj_fn_2 = async () => {
-    const r = await invokeFn('aj_fn_2')
+    const r = await invokeFn("aj_fn_2")
     setFn_2(r)
   }
 
   const aj_fn_2_1 = async () => {
-    const r = await invokeFn('aj_fn_2', '小明')
+    const r = await invokeFn("aj_fn_2", "小明")
     setFn_2_1(r)
   }
 
   const aj_fn_3 = async () => {
-    const r = await invokeFn('aj_fn_3')
+    const r = await invokeFn("aj_fn_3")
     setFn_3(r)
   }
 
   const aj_fn_4 = async () => {
-    const r = await invokeFn('aj_fn_4', [111, '小明 111', 555])
+    const r = await invokeFn("aj_fn_4", [111, "小明 111", 555])
     setFn_4(r)
   }
 
   const aj_fn_5 = async () => {
-    const r = await invokeFn('aj_fn_5', {
+    const r = await invokeFn("aj_fn_5", {
       id: 999,
-      name: '小明 999',
+      name: "小明 999",
     })
 
     setFn_5(r)
@@ -128,7 +128,7 @@ function App() {
     const r = await execCode(`
       toast('123');
       let num = random(1, 9)
-      // autox 的 Promise 底层为 bluebird, 
+      // autox 的 Promise 底层为 bluebird,
       // 没有 await 等关键字，只能通过方法的形式使用 Promise
       return new Promise((resolve, reject) => {
           let r = app.autojs.versionName + "--- 随机数:" + num;
@@ -142,9 +142,10 @@ function App() {
   return (
     <div
       style={{
-        display: 'flex',
-        flexDirection: 'column',
+        display: "flex",
+        flexDirection: "column",
         gap: 10,
+        padding: "5px",
       }}
     >
       <img
@@ -156,11 +157,13 @@ function App() {
 
       <h4
         style={{
-          textAlign: 'center',
+          textAlign: "center",
         }}
       >
         这里是 React Web 界面
       </h4>
+
+      <p>{navigator.userAgent}</p>
 
       <pre>{jsonFile.data}</pre>
 
@@ -177,12 +180,12 @@ function App() {
 
       <button onClick={aj_fn_2}>
         aj_fn_2 ---
-        {fn_2 ? '成功' : 'false'}
+        {fn_2 ? "成功" : "false"}
       </button>
 
       <button onClick={aj_fn_2_1}>
         aj_fn_2_1 ---
-        {fn_2_1 ? '成功' : 'false'}
+        {fn_2_1 ? "成功" : "false"}
       </button>
 
       <button onClick={aj_fn_3}>
@@ -197,7 +200,7 @@ function App() {
 
       <button onClick={aj_fn_5}>
         aj_fn_5 ---
-        {fn_5 && '成功'}
+        {fn_5 && "成功"}
       </button>
 
       <button onClick={exec_code_fn}>

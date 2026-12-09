@@ -18,25 +18,22 @@ export class AutojsWebRuntime {
    * @param p_data_type
    * @param p_webview_widget 可空, 会自动创建一个 webview
    */
-  public init_web_view_ui(p_data: string, p_data_type: 'file-path' | 'web-url' | 'html-string', p_webview_widget?: any) {
+  public init_web_view_ui(p_data: string, p_data_type: "file-path" | "web-url" | "html-string", p_webview_widget?: any) {
     // 参数为空, 创建一个 webview
     if (p_webview_widget == null) {
       ui.layout('<webview id="web" h="*" w="*"  />') // 创建 WebView 组件，指定 id 为 web, 其他地方可以用 ui.web 获取到组件
       this.webview_widget = ui.web
-    }
-    else {
+    } else {
       this.webview_widget = p_webview_widget
     }
     this.init_web_view(this.webview_widget, true) // 初始化 WebView
 
     // 根据不同的类型，调用不同的函数加载页面
-    if (p_data_type === 'web-url') {
+    if (p_data_type === "web-url") {
       this.webview_widget.loadUrl(p_data) // http 网址
-    }
-    else if (p_data_type === 'html-string') {
-      this.webview_widget.loadData(p_data, 'text/html', 'UTF-8') // html 字符串
-    }
-    else if (p_data_type === 'file-path') {
+    } else if (p_data_type === "html-string") {
+      this.webview_widget.loadData(p_data, "text/html", "UTF-8") // html 字符串
+    } else if (p_data_type === "file-path") {
       const path = `file:${files.path(p_data)}` // 相对路径 转 绝对路径
       this.webview_widget.loadUrl(path) // 本地文件
     }
@@ -59,14 +56,12 @@ export class AutojsWebRuntime {
       // 异步函数直接调用
       if (is_async) {
         return call_fn()
-      }
-      else {
+      } else {
         // 普通函数包装一层 Promise
         return new Promise<any>((resolve, reject) => {
           try {
             resolve(call_fn())
-          }
-          catch (error) {
+          } catch (error) {
             reject(error)
           }
         })
@@ -76,8 +71,7 @@ export class AutojsWebRuntime {
     function call_fn() {
       if (Array.isArray(args)) {
         return callback_fn(...args)
-      }
-      else {
+      } else {
         return callback_fn(args)
       }
     }
@@ -118,10 +112,10 @@ export class AutojsWebRuntime {
     //   })
     // );
     p_web_view_widget.webViewClient = new JavaAdapter(android.webkit.WebViewClient, {
-    /** 页面开始加载，此时还没有加载 index.html 中的代码 */
-    // "onPageStarted": (webView: any, url: any, favicon: any) => {},
-    /** 页面加载完成，在 window.onload 之后触发 */
-    // "onPageFinished": (webView: any, curUrl: any) => {},
+      /** 页面开始加载，此时还没有加载 index.html 中的代码 */
+      // "onPageStarted": (webView: any, url: any, favicon: any) => {},
+      /** 页面加载完成，在 window.onload 之后触发 */
+      // "onPageFinished": (webView: any, curUrl: any) => {},
       onReceivedError: (webView: any, webResourceRequest: any, webResourceError: any) => {
         const url = webResourceRequest.getUrl()
         const errorCode = webResourceError.getErrorCode()
@@ -131,17 +125,17 @@ export class AutojsWebRuntime {
     })
 
     p_web_view_widget.webChromeClient = new JavaAdapter(android.webkit.WebChromeClient, {
-    /** 拦截 web console 消息 */
+      /** 拦截 web console 消息 */
       onConsoleMessage: async (consoleMessage: any) => {
         const msg: string = consoleMessage.message()
-        const sourceId = consoleMessage.sourceId().split('/')
+        const sourceId = consoleMessage.sourceId().split("/")
         const sourceIdStr = sourceId[sourceId.length - 1]
         const lineNumber = consoleMessage.lineNumber()
         const msgLevel = consoleMessage.messageLevel()
 
-        if (msg.indexOf('jsbridge://') === 0) {
-          const uris = msg.split('/')
-          const data: IWebBridge = JSON.parse(java.net.URLDecoder.decode(uris[2], 'UTF-8'))
+        if (msg.indexOf("jsbridge://") === 0) {
+          const uris = msg.split("/")
+          const data: IWebBridge = JSON.parse(java.net.URLDecoder.decode(uris[2], "UTF-8"))
           const cmd = data.cmd
           const callId = data.callId
           const args = data.args
@@ -151,15 +145,13 @@ export class AutojsWebRuntime {
           let result: any
 
           try {
-          // 判断 执行代码 / 执行方法
-            if (typeof args === 'string' && args.startsWith('[code')) {
+            // 判断 执行代码 / 执行方法
+            if (typeof args === "string" && args.startsWith("[code")) {
               result = await this.exec_autojs_code(cmd, args)
-            }
-            else {
+            } else {
               result = await this.call_autojs_fn(cmd, args)
             }
-          }
-          catch (e: any) {
+          } catch (e: any) {
             console.trace(e)
             // 返回错误信息，用于 Promise
             result = {
@@ -176,8 +168,7 @@ export class AutojsWebRuntime {
             // 调用 web, 完成回调
             this.call_web_js(`MyAutoxBridge.callback(${JSON.stringify(callback_args)})`)
           }
-        }
-        else {
+        } else {
           this.runtime_log(`📖 浏览器日志：${msgLevel} [${sourceIdStr}:${lineNumber}] ${msg} `)
         }
       },
@@ -196,7 +187,7 @@ export class AutojsWebRuntime {
       const webview_widget = ui.web
 
       if (webview_widget === undefined) {
-        throw new Error('WebView 组件为空')
+        throw new Error("WebView 组件为空")
       }
 
       // 执行 js
@@ -208,9 +199,8 @@ export class AutojsWebRuntime {
           },
         }),
       )
-    }
-    catch (e) {
-      console.error('执行 JavaScript 失败')
+    } catch (e) {
+      console.error("执行 JavaScript 失败")
       console.trace(e)
     }
   }
@@ -227,8 +217,7 @@ export class AutojsWebRuntime {
         this.call_web_js<T>(p_script, (r) => {
           resolve(r)
         })
-      }
-      catch (error) {
+      } catch (error) {
         reject(error)
       }
     })
@@ -249,20 +238,19 @@ export class AutojsWebRuntime {
    * @param code
    * @param tag
    */
-  public async exec_autojs_code(code: string, tag: '[code]' | any) {
+  public async exec_autojs_code(code: string, tag: "[code]" | any) {
     let ret: any
 
-    if (tag === '[code]') {
+    if (tag === "[code]") {
       ret = await new Promise<any>((resolve, reject) => {
         try {
-        // 构造一个函数 (参数为函数体),并执行，
-        // 获取返回值需要写 return, 比如："return 1+1"
-        // eval 不用写 return
+          // 构造一个函数 (参数为函数体),并执行，
+          // 获取返回值需要写 return, 比如："return 1+1"
+          // eval 不用写 return
           const r = new Function(code)()
           // let r = eval(code);
           resolve(r)
-        }
-        catch (error) {
+        } catch (error) {
           reject(error)
         }
       })
@@ -289,6 +277,6 @@ export class AutojsWebRuntime {
 
   /** 判断函数是 async 异步函数 */
   private is_async_fn(fn: any) {
-    return typeof fn === 'function' && Object.prototype.toString.call(fn) === '[object AsyncFunction]'
+    return typeof fn === "function" && Object.prototype.toString.call(fn) === "[object AsyncFunction]"
   }
 }
