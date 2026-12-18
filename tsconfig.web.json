@@ -16,15 +16,7 @@
     "noEmit": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "noUncheckedSideEffectImports": true,
-    "plugins": [
-      {
-        "name": "typescript-plugin-css-modules",
-        "options": {
-          // "goToDefinition": true // 启用跳转到定义
-        }
-      }
-    ]
+    "noUncheckedSideEffectImports": true
   },
   "include": ["src", "src-runtime/runtime-web.ts"]
 }
